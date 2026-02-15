@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://tse1.mm.bing.net/th/id/OIP.eF98geHl8U0AeGVdjN8hKwHaHW?pid=Api&P=0&h=180" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GameZone Store</title>
+    <script>
+      // Completely disable all browser notifications and alerts
+      window.alert = function() { return false; };
+      window.confirm = function() { return true; };
+      window.prompt = function() { return null; };
+      
+      if ('Notification' in window) {
+        Notification.requestPermission = function() { return Promise.resolve('denied'); };
+        window.Notification = function() { return false; };
+      }
+      
+      // Override console methods
+      console.log = console.warn = console.error = console.info = function() {};
+      
+      // Disable service worker notifications
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for(let registration of registrations) {
+            registration.unregister();
+          }
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
